@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog · Amir Sh.</title>
+<meta name="description" content="Ideas, technical experiences, night-sky stories and travel notes by Amir Shahcheraghian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #05070d; --card: #0d1829; --card-hi: #12203a;
+    --glow: #2AF5C0; --glow-rgb: 42,245,192;
+    --white: #fff; --text: #DCE6FA; --mute: #9CA8C6;
+    --line: rgba(220,230,250,.09);
+    --font-display: "Michroma", "Arial Black", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gutter: clamp(16px, 4vw, 40px);
+    --ease: cubic-bezier(.22,.7,.3,1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body); background: var(--bg); color: var(--text);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ───── Top bar ───── */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(5,7,13,.86); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand {
+    font-family: var(--font-display); font-size: 13px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--white); white-space: nowrap;
+  }
+  .brand span { color: var(--glow); }
+  .brand small { color: var(--mute); letter-spacing: .18em; margin-left: 10px; font-size: 11px; }
+  .cats { display: flex; gap: 22px; list-style: none; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button {
+    background: none; border: 0; cursor: pointer; padding: 6px 0;
+    font: 600 12px var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mute); white-space: nowrap; border-bottom: 2px solid transparent;
+    transition: color .2s var(--ease), border-color .2s var(--ease);
+  }
+  .cats button:hover { color: var(--white); }
+  .cats button[aria-pressed="true"] { color: var(--white); border-color: var(--glow); }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+  }
+  .search input {
+    background: none; border: 0; outline: 0; color: var(--text);
+    font: 13px var(--font-body); width: 130px;
+  }
+  .search svg { width: 14px; height: 14px; stroke: var(--mute); }
+  .home-link { font-size: 13px; color: var(--mute); white-space: nowrap; }
+  .home-link:hover { color: var(--glow); }
+
+  /* ───── Category label ───── */
+  .label {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+    background: var(--c, var(--glow)); color: #05070d;
+  }
+  .kicker {
+    font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--c, var(--mute));
+  }
+  .soon {
+    font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mute); border: 1px solid var(--line); border-radius: 3px; padding: 2px 6px;
+    display: inline-block; align-self: flex-start;
+  }
+  .meta { font-size: 12px; color: var(--mute); }
+  .tile .meta { color: var(--text); }
+  main.wrap, .grid > * { min-width: 0; }
+
+  /* ───── Hero tiles ───── */
+  .tiles {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px;
+    margin-top: 24px; border-radius: 6px; overflow: hidden;
+  }
+  .tile {
+    position: relative; isolation: isolate; aspect-ratio: 3 / 4; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+    padding: 22px 20px; background: var(--card);
+  }
+  .tile img { position: absolute; inset: 0; z-index: -2; transition: transform .7s var(--ease); }
+  .tile::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(0deg, rgba(5,7,13,.95) 8%, rgba(5,7,13,.35) 55%, rgba(5,7,13,.1) 100%);
+  }
+  .tile:hover img { transform: scale(1.05); }
+  .tile h2 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.3; font-weight: 700; color: var(--white); }
+  .tile .label { align-self: flex-start; }
+
+  /* ───── 3-column body ───── */
+  .grid {
+    display: grid; grid-template-columns: 290px minmax(0,1fr) 290px; gap: 28px;
+    margin: 40px 0 64px;
+  }
+  .col-head {
+    font-family: var(--font-display); font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--white);
+    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .col-head small { font-family: var(--font-body); font-size: 11px; color: var(--mute); letter-spacing: .08em; }
+
+  /* Latest list */
+  .list-item {
+    display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .list-item .thumb { aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: var(--card); }
+  .list-item h3 { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--white); margin: 4px 0; }
+  a.list-item:hover h3, a.card:hover h3, a.pick:hover h3 { color: var(--glow); }
+
+  /* Featured cards */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+  .card { display: flex; flex-direction: column; gap: 8px; }
+  .card .thumb { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: var(--card); }
+  .card .thumb img { transition: transform .5s var(--ease); }
+  a.card:hover .thumb img { transform: scale(1.05); }
+  .card h3 { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--white); }
+  .card p { font-size: 13px; color: var(--mute); }
+
+  .section-block { margin-top: 36px; padding-top: 4px; }
+  .row-post {
+    display: grid; grid-template-columns: 220px 1fr; gap: 20px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .row-post .thumb { aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; background: var(--card); }
+  .row-post h3 { font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--white); margin: 6px 0; }
+  .row-post p { font-size: 14px; color: var(--mute); }
+  a.row-post:hover h3 { color: var(--glow); }
+  .empty { color: var(--mute); font-size: 14px; padding: 24px 0; }
+
+  /* Sidebar */
+  .about {
+    border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--card);
+  }
+  .about .thumb { aspect-ratio: 4 / 3; }
+  .about .thumb img { object-position: center 25%; }
+  .about div.body { padding: 16px; }
+  .about h3 { font-size: 15px; color: var(--white); margin-bottom: 6px; }
+  .about p { font-size: 13px; color: var(--mute); }
+  .about a.more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--glow); }
+  .side-block { margin-top: 32px; }
+  .pick { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pick h3 { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.4; margin-top: 3px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-cloud button {
+    cursor: pointer; font: 500 12px var(--font-body); color: var(--text);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+    display: inline-flex; gap: 6px; align-items: center;
+  }
+  .tag-cloud button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .tag-cloud button:hover { border-color: var(--c); }
+  .tag-cloud small { color: var(--mute); }
+
+  .site-footer {
+    border-top: 1px solid var(--line); padding: 24px 0 40px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--mute);
+  }
+  .site-footer a { color: var(--glow); }
+
+  .to-top {
+    position: fixed; right: 20px; bottom: 20px; width: 40px; height: 40px; border-radius: 6px;
+    background: var(--card-hi); border: 1px solid var(--line); color: var(--white);
+    display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none;
+    transition: opacity .3s var(--ease);
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: minmax(0,1fr) 280px; }
+    .col-latest { grid-column: 1 / -1; order: 3; }
+  }
+  @media (max-width: 860px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid { grid-template-columns: minmax(0,1fr); }
+    .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .search { display: none; }
+    .brand small { display: none; }
+  }
+  @media (max-width: 560px) {
+    .tiles { grid-template-columns: minmax(0,1fr); }
+    .tile { aspect-ratio: 16 / 11; }
+    .cards { grid-template-columns: minmax(0,1fr); }
+    .row-post { grid-template-columns: minmax(0,1fr); }
+    .bar .wrap { gap: 16px; }
+    .home-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="./" class="brand">Amir <span>Sh.</span><small>Blog</small></a>
+    <ul class="cats" id="cats" aria-label="Categories"></ul>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search posts" aria-label="Search posts">
+    </label>
+    <a href="../index.html" class="home-link">← Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="tiles" id="tiles" aria-label="Featured posts"></section>
+
+  <div class="grid">
+    <aside class="col-latest">
+      <div class="col-head">Latest</div>
+      <div id="latest"></div>
+    </aside>
+
+    <section>
+      <div class="col-head"><span id="main-title">Featured</span><small id="main-count"></small></div>
+      <div class="cards" id="featured"></div>
+      <div id="by-cat"></div>
+    </section>
+
+    <aside>
+      <div class="about">
+        <div class="thumb"><img src="../photography/photos/Amir%20Profile%20pic%202026.jpg" alt="Amir Shahcheraghian" loading="lazy"></div>
+        <div class="body">
+          <h3>Hi, I'm Amir</h3>
+          <p>AI engineer and night-sky photographer in Montréal. Here I write about what I build, what I learn, and where the dark skies take me.</p>
+          <a class="more" href="../contact/">Get in touch →</a>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="col-head">Start here</div>
+        <div id="picks"></div>
+      </div>
+
+      <div class="side-block">
+        <div class="col-head">Topics</div>
+        <div class="tag-cloud" id="tags"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <span>Amir Sh. · Blog</span>
+    <span><a href="../LearnbyAmir/">LearnByAmir</a> · <a href="../photography/">Photography</a> · <a href="../career/">AI Career</a></span>
+  </footer>
+</main>
+
+<button class="to-top" id="top" aria-label="Back to top">↑</button>
+
+<script src="posts.js"></script>
+<script>
+(function () {
+  var POSTS = window.POSTS || [], CATS = window.CATEGORIES || [];
+  var color = {}; CATS.forEach(function (c) { color[c.name] = c.color; });
+  var state = { cat: "All", q: "" };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+  function fmt(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" }); }
+  function href(p) { return "posts/" + p.slug + ".html"; }
+  function cv(p) { return ' style="--c:' + (color[p.category] || "var(--glow)") + '"'; }
+  function meta(p) { return p.soon ? '<span class="soon">Coming soon</span>' : '<span class="meta">' + fmt(p.date) + " · " + p.read + " min read</span>"; }
+  function open(p, cls, inner) {
+    return p.soon
+      ? '<div class="' + cls + '"' + cv(p) + ' aria-disabled="true">' + inner + "</div>"
+      : '<a class="' + cls + '"' + cv(p) + ' href="' + href(p) + '">' + inner + "</a>";
+  }
+  function img(p) { return '<img src="' + esc(p.image) + '" alt="" loading="lazy">'; }
+
+  // Published posts first (newest first), then planned ones in order.
+  var published = POSTS.filter(function (p) { return !p.soon; }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+  var planned = POSTS.filter(function (p) { return p.soon; });
+  var ordered = published.concat(planned);
+
+  function matches(p) {
+    var q = state.q.toLowerCase();
+    return (state.cat === "All" || p.category === state.cat) &&
+      (!q || (p.title + " " + p.excerpt + " " + p.category).toLowerCase().indexOf(q) > -1);
+  }
+
+  // Category bar + tag cloud
+  var catsEl = document.getElementById("cats");
+  ["All"].concat(CATS.map(function (c) { return c.name; })).forEach(function (name) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.textContent = name; b.dataset.cat = name;
+    b.addEventListener("click", function () { setCat(name); });
+    li.appendChild(b); catsEl.appendChild(li);
+  });
+  document.getElementById("tags").innerHTML = CATS.map(function (c) {
+    var n = POSTS.filter(function (p) { return p.category === c.name; }).length;
+    return '<button style="--c:' + c.color + '" data-cat="' + esc(c.name) + '">' + esc(c.name) + " <small>" + n + "</small></button>";
+  }).join("");
+  document.getElementById("tags").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (b) { setCat(b.dataset.cat); window.scrollTo({ top: 0 }); }
+  });
+
+  function setCat(name) {
+    state.cat = name;
+    history.replaceState(null, "", name === "All" ? location.pathname : "#" + encodeURIComponent(name));
+    render();
+  }
+
+  // Static blocks (not filtered)
+  var featured = ordered.filter(function (p) { return p.featured; }).slice(0, 4);
+  if (featured.length < 4) featured = featured.concat(ordered.filter(function (p) { return featured.indexOf(p) < 0; })).slice(0, 4);
+  document.getElementById("tiles").innerHTML = featured.map(function (p) {
+    return open(p, "tile", img(p) + '<span class="label">' + esc(p.category) + "</span><h2>" + esc(p.title) + "</h2>" + meta(p));
+  }).join("");
+
+  document.getElementById("latest").innerHTML = ordered.slice(0, 6).map(function (p) {
+    return open(p, "list-item", '<div class="thumb">' + img(p) + '</div><div><div class="kicker">' + esc(p.category) + "</div><h3>" + esc(p.title) + "</h3>" + meta(p) + "</div>");
+  }).join("");
+
+  document.getElementById("picks").innerHTML = ordered.filter(function (p) { return p.featured; }).map(function (p) {
+    return open(p, "pick", '<div class="kicker">' + esc(p.category) + "</div><h3>" + esc(p.title) + "</h3>");
+  }).join("");
+
+  // Filtered main column
+  function render() {
+    document.querySelectorAll(".cats button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === state.cat); });
+    var list = ordered.filter(matches);
+    var filtering = state.cat !== "All" || state.q;
+    document.getElementById("main-title").textContent = state.q ? "Search results" : state.cat === "All" ? "Featured" : state.cat;
+    document.getElementById("main-count").textContent = list.length + (list.length === 1 ? " post" : " posts");
+
+    var top = filtering ? list.slice(0, 3) : list.filter(function (p) { return !featured.includes(p); }).slice(0, 3);
+    if (!filtering && top.length < 3) top = list.slice(0, 3);
+    document.getElementById("featured").innerHTML = top.map(function (p) {
+      return open(p, "card", '<div class="thumb">' + img(p) + '</div><div class="kicker">' + esc(p.category) + "</div><h3>" + esc(p.title) + "</h3><p>" + esc(p.excerpt) + "</p>" + meta(p));
+    }).join("") || '<p class="empty">No posts match yet.</p>';
+
+    var rest = list.filter(function (p) { return top.indexOf(p) < 0; });
+    var html = "";
+    if (filtering) {
+      if (rest.length) html = '<div class="section-block">' + rest.map(row).join("") + "</div>";
+    } else {
+      CATS.forEach(function (c) {
+        var inCat = rest.filter(function (p) { return p.category === c.name; });
+        if (!inCat.length) return;
+        html += '<div class="section-block"><div class="col-head"><span style="color:' + c.color + '">' + esc(c.name) + '</span><small>' + inCat.length + "</small></div>" + inCat.slice(0, 2).map(row).join("") + "</div>";
+      });
+    }
+    document.getElementById("by-cat").innerHTML = html;
+  }
+  function row(p) {
+    return open(p, "row-post", '<div class="thumb">' + img(p) + '</div><div><div class="kicker">' + esc(p.category) + "</div><h3>" + esc(p.title) + "</h3><p>" + esc(p.excerpt) + '</p><div style="margin-top:8px">' + meta(p) + "</div></div>");
+  }
+
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+
+  var fromHash = decodeURIComponent(location.hash.slice(1));
+  if (color[fromHash]) state.cat = fromHash;
+  render();
+
+  var topBtn = document.getElementById("top");
+  window.addEventListener("scroll", function () { topBtn.classList.toggle("show", scrollY > 600); }, { passive: true });
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>
