@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog · Amir Sh.</title>
-<meta name="description" content="Ideas, technical experiences, night-sky stories and travel notes by Amir Shahcheraghian.">
+<meta name="description" content="Essays by Amir Shahcheraghian on AI engineering, RAG and chatbots, backend APIs, and the AI industry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
@@ -245,8 +245,8 @@
         <div class="thumb"><img src="../photography/photos/Amir%20Profile%20pic%202026.jpg" alt="Amir Shahcheraghian" loading="lazy"></div>
         <div class="body">
           <h3>Hi, I'm Amir</h3>
-          <p>AI engineer and night-sky photographer in Montréal. Here I write about what I build, what I learn, and where the dark skies take me.</p>
-          <a class="more" href="../contact/">Get in touch →</a>
+          <p>AI engineer and night-sky photographer in Montréal. I write about building AI systems, RAG and chatbots, backend engineering, and where the AI industry is heading.</p>
+          <a class="more" id="medium-link" href="https://medium.com/@amir.shahcheraghian" target="_blank" rel="noopener">Follow me on Medium ↗</a>
         </div>
       </div>
 
@@ -264,7 +264,7 @@
 
   <footer class="site-footer">
     <span>Amir Sh. · Blog</span>
-    <span><a href="../LearnbyAmir/">LearnByAmir</a> · <a href="../photography/">Photography</a> · <a href="../career/">AI Career</a></span>
+    <span><a href="https://medium.com/@amir.shahcheraghian" target="_blank" rel="noopener">Medium</a> · <a href="../LearnbyAmir/">LearnByAmir</a> · <a href="../photography/">Photography</a> · <a href="../career/">AI Career</a></span>
   </footer>
 </main>
 
@@ -279,13 +279,13 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function fmt(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" }); }
-  function href(p) { return "posts/" + p.slug + ".html"; }
+  function href(p) { return p.url || ("posts/" + p.slug + ".html"); }
   function cv(p) { return ' style="--c:' + (color[p.category] || "var(--glow)") + '"'; }
-  function meta(p) { return p.soon ? '<span class="soon">Coming soon</span>' : '<span class="meta">' + fmt(p.date) + " · " + p.read + " min read</span>"; }
+  function meta(p) { return p.soon ? '<span class="soon">Coming soon</span>' : '<span class="meta">' + fmt(p.date) + (p.read ? " · " + p.read + " min read" : "") + (p.url ? " · Medium ↗" : "") + "</span>"; }
   function open(p, cls, inner) {
     return p.soon
       ? '<div class="' + cls + '"' + cv(p) + ' aria-disabled="true">' + inner + "</div>"
-      : '<a class="' + cls + '"' + cv(p) + ' href="' + href(p) + '">' + inner + "</a>";
+      : '<a class="' + cls + '"' + cv(p) + ' href="' + esc(href(p)) + '"' + (p.url ? ' target="_blank" rel="noopener"' : "") + ">" + inner + "</a>";
   }
   function img(p) { return '<img src="' + esc(p.image) + '" alt="" loading="lazy">'; }
 
