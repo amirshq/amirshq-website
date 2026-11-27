@@ -1,80 +1,84 @@
-/* Shared style for every essay in blog/posts/ — matches blog/index.html */
+/* Shared style for every essay in blog/posts/ — matches LearnByAmir and blog/index.html */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=DM+Mono:wght@400;500&display=swap");
+
 :root {
-  --font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --bg: #1b1a19;
-  --surface: #242321;
-  --text-copy: #e8e5df;
-  --text-heading: #f4f1eb;
-  --text-secondary: #cbc6be;
-  --text-nav: #aaa59e;
-  --code-inline: #e06c5f;
-  --line: rgba(232,229,223,.18);
+  --page-bg: #f6f8fa;
+  --card-bg: #ffffff;
+  --card-bg-soft: #f0f2f5;
+  --border-subtle: rgba(31,35,40,0.12);
+  --text: #1f2328;
+  --muted: #636c76;
+  --accent: #0b9b7a;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100vh;
-  background: var(--bg); color: var(--text-copy);
-  font-family: var(--font-reading); font-size: 17px; line-height: 1.6;
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7; color: var(--text);
+  background-color: var(--page-bg);
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,148,136,0.06) 0%, transparent 60%);
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
 }
-.shell { padding: clamp(1.25rem, 3.4vw, 3.25rem); }
-.frame { width: min(100%, 640px); margin-inline: auto; overflow-wrap: break-word; }
-
-a { color: var(--text-nav); text-decoration: underline; text-underline-offset: .18em;
-    text-decoration-color: rgba(170,165,158,.3); transition: color .3s ease-in-out; }
-a:hover { color: var(--text-secondary); }
-
-.back {
-  display: inline-block; margin-bottom: .75rem;
-  font-family: var(--font-ui); font-size: 13px; text-decoration: none;
+.shell { padding: 40px 16px 56px; }
+.frame {
+  width: min(100%, 760px); margin-inline: auto; overflow-wrap: break-word;
+  background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 24px;
+  padding: 26px 24px 28px;
+  box-shadow: 0 1px 3px rgba(31,35,40,0.08), 0 0 0 0.5px rgba(31,35,40,0.04) inset;
 }
+@media (min-width: 840px) { .frame { padding: 32px 48px 34px; } }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.back { display: inline-block; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.back:hover { color: var(--accent); text-decoration: none; }
 h1 {
-  margin: 0 0 .5em; color: var(--text-heading);
-  font-size: clamp(1.9rem, 3.2vw, 2.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em;
+  margin: 0 0 8px; color: var(--text);
+  font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .meta {
-  margin: 0 0 2.4rem; color: var(--text-nav);
-  font-family: var(--font-ui); font-size: 13px;
+  margin: 0 0 28px; color: var(--muted);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
 }
 
-.prose p { margin: 0 0 1.45rem; text-wrap: pretty; }
+.prose p { margin: 0 0 1.2rem; text-wrap: pretty; }
 .prose h2, .prose h3 {
-  margin: 2.6rem 0 1rem; color: var(--text-heading);
-  font-size: 1.35rem; font-weight: 600; line-height: 1.4; letter-spacing: -.02em;
+  margin: 2.2rem 0 .8rem; color: var(--text);
+  font-size: 20px; font-weight: 600; line-height: 1.35;
 }
-.prose h4 { margin: 2rem 0 .8rem; color: var(--text-heading); font-size: 1.1rem; font-weight: 600; }
-.prose ul, .prose ol { margin: 0 0 1.45rem; padding-left: 1.3em; }
+.prose h4 { margin: 1.8rem 0 .6rem; font-size: 17px; font-weight: 600; }
+.prose ul, .prose ol { margin: 0 0 1.2rem; padding-left: 1.3em; }
 .prose li { margin: 0 0 .35rem; }
-.prose li::marker { color: var(--text-nav); }
-.prose strong { color: var(--text-heading); font-weight: 600; }
+.prose li::marker { color: var(--accent); }
+.prose strong { font-weight: 600; }
 .prose blockquote {
-  margin: 0 0 1.45rem; padding: .1rem 0 .1rem 1.1rem;
-  border-left: 2px solid var(--line); color: var(--text-secondary); font-style: italic;
+  margin: 0 0 1.2rem; padding: .2rem 0 .2rem 1rem;
+  border-left: 3px solid var(--accent); color: var(--muted); font-style: italic;
 }
-.prose figure { margin: 2rem 0; }
-.prose img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 3px; }
-.prose figcaption {
-  margin-top: .6rem; text-align: center; color: var(--text-nav);
-  font-family: var(--font-ui); font-size: 13px;
+.prose figure { margin: 1.8rem 0; }
+.prose img {
+  display: block; max-width: 100%; height: auto; margin: 0 auto;
+  border-radius: 12px; border: 1px solid var(--border-subtle);
 }
+.prose figcaption { margin-top: .6rem; text-align: center; color: var(--muted); font-size: 13px; }
 .prose code {
-  font-family: var(--font-mono); font-size: .85em; color: var(--code-inline);
-  background: var(--surface); border-radius: .3em; padding: .15em .35em;
+  font-family: var(--font-mono); font-size: .88em;
+  background: var(--card-bg-soft); border-radius: 6px; padding: .12em .4em;
 }
 .prose pre {
-  margin: 0 0 1.45rem; padding: 1rem 1.1rem; overflow-x: auto;
-  background: var(--surface); border-radius: 6px;
-  font-family: var(--font-mono); font-size: 14px; line-height: 1.55; color: var(--text-copy);
+  margin: 0 0 1.2rem; padding: 14px 16px; overflow-x: auto;
+  background: var(--card-bg-soft); border: 1px solid var(--border-subtle); border-radius: 12px;
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; color: var(--text);
 }
-.prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.prose pre code { background: none; padding: 0; font-size: inherit; }
 
 footer {
-  margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  font-family: var(--font-ui); font-size: 13px; color: var(--text-nav);
+  margin-top: 28px; padding-top: 12px; border-top: 1px dashed rgba(31,35,40,0.2);
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
 }
-footer a { text-decoration: none; }
