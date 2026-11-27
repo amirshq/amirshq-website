@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  NEW POST TEMPLATE
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
+-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Built a RAG-Based Chatbot: Part 2, Preprocessing and Storing Vectors with process pdfs · Amir Shahcheraghian</title>
+<meta name="description" content="One of the fundamental steps in a Retrieval-Augmented Generation (RAG) system is preparing documents so they can be searched and retrieved efficiently. The script process_pdfs.py f">
+<meta name="author" content="Amir Shahcheraghian">
+<link rel="stylesheet" href="../post.css">
+</head>
+<body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>How I Built a RAG-Based Chatbot: Part 2, Preprocessing and Storing Vectors with process pdfs</h1>
+    <p class="meta"><time datetime="2025-08-19">August 19, 2025</time> · 3 min read</p>
+
+    <div class="prose">
+<figure><img alt="" src="img/how-i-built-a-rag-based-chatbot-part-2-preprocessing-and-storing-vectors-with-process-pdfs-1.png" loading="lazy" /></figure><h3>Part 2 : Preprocessing and Storing Vectors with process_pdfs.py</h3><p>One of the fundamental steps in a Retrieval-Augmented Generation (RAG) system is preparing documents so they can be searched and retrieved efficiently. The script process_pdfs.py fulfills this role by transforming raw PDF files into structured embeddings stored in a vector database. Although not part of the main production pipeline, it serves as a clear example of how RAG systems handle unstructured data.</p><h3>2.1 Purpose of the Script</h3><p>The main tasks of process_pdfs.py are:</p><ol><li>Locate PDF files in the <strong>data/docs</strong> directory.</li><li>Break each file into smaller <strong>chunks</strong> of text.</li><li>Convert those chunks into <strong>embeddings</strong> using OpenAI’s embedding models.</li><li>Store the embeddings in a <strong>persistent vector database (Chroma)</strong>.</li><li>Provide confirmation that the database is ready for querying.</li></ol><p>This prepares the knowledge base that can later be used for answering user queries.</p><h3>2.2 Key Components</h3><p>The script begins by importing two critical utilities:</p><pre>from utils.load_config import LoadConfig<br>from utils.vectordb import PrepareVectorDB</pre><ul><li><strong>LoadConfig</strong>: Manages settings such as where documents are stored, where the vector database will be saved, which embedding model to use, and the size of text chunks.</li><li><strong>PrepareVectorDB</strong>: Handles the actual creation of the database from PDFs, including splitting, embedding, and saving.</li></ul><p>This modular design makes the system flexible — changing chunk sizes or embedding models requires only adjusting the configuration, not rewriting the code.</p><h3>2.3 Execution Flow</h3><p>The heart of the script is the main() function, which coordinates the steps. A simplified version looks like this:</p><pre>def main():<br>    print(f&quot;Processing PDF files from {APPCFG.data_directory}&quot;)</pre><pre>    # Check if PDFs exist<br>    pdf_files = [f for f in os.listdir(APPCFG.data_directory) if f.lower().endswith(&#39;.pdf&#39;)]<br>    if not pdf_files:<br>        print(&quot;No PDF files found.&quot;)<br>        return</pre><pre>    print(f&quot;Found {len(pdf_files)} PDF files: {&#39;, &#39;.join(pdf_files)}&quot;)</pre><pre>    # Create and save the vector database<br>    prepare_vectordb = PrepareVectorDB(<br>        data_directory=APPCFG.data_directory,<br>        persist_directory=APPCFG.persist_directory,<br>        embedding_model_engine=APPCFG.embedding_model_engine,<br>        chunk_size=APPCFG.chunk_size,<br>        chunk_overlap=APPCFG.chunk_overlap<br>    )<br>    vectordb = prepare_vectordb.prepare_and_save_vectordb()</pre><pre>    if vectordb:<br>        print(&quot;Vectorization completed successfully!&quot;)</pre><p>This sequence ensures that:</p><ul><li>The directory exists and contains files.</li><li>PDFs are processed into embeddings.</li><li>The results are saved into Chroma.</li></ul><p>On completion, the user receives a success message along with the number of vectors created.</p><h3>2.4 Integration with the Workflow</h3><p>Once embeddings are created, the data can be queried in two ways:</p><ul><li><strong>Terminal-based interface</strong>:</li><li>python src/terminal_q_and_a.py</li><li>This loads the vector database and lets users ask questions in the terminal.</li><li><strong>Gradio web interface</strong>:</li><li>python src/raggpt_app.py</li><li>Here, users can upload documents, process them, and query results through a graphical interface.</li></ul><h3>2.5 Why It Matters</h3><p>From an educational and practical perspective, process_pdfs.py demonstrates several important principles of RAG systems:</p><ul><li><strong>Validation</strong>: The script checks whether the required files and directories exist before processing.</li><li><strong>Chunking</strong>: Large documents are split into smaller pieces, which makes retrieval more accurate.</li><li><strong>Embeddings and persistence</strong>: Text is turned into vector embeddings and stored in a database for long-term use.</li><li><strong>User guidance</strong>: Clear terminal messages help non-expert users follow along step by step.</li></ul><p>✅ <strong>In summary</strong>: process_pdfs.py bridges the gap between raw, unstructured PDFs and the structured vector database needed for RAG. By walking through validation, chunking, embedding, and storage, the script illustrates in practice how knowledge bases are prepared for intelligent question answering.</p>
+    </div>
+
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

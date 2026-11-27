@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  NEW POST TEMPLATE
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
+-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Built a RAG-Based Chatbot That Understands Your PDFs · Amir Shahcheraghian</title>
+<meta name="description" content="From vectorizing PDF documents to querying them with OpenAI and Gradio, here’s how I built a full-stack document understanding assistant.">
+<meta name="author" content="Amir Shahcheraghian">
+<link rel="stylesheet" href="../post.css">
+</head>
+<body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>How I Built a RAG-Based Chatbot That Understands Your PDFs</h1>
+    <p class="meta"><time datetime="2025-08-04">August 4, 2025</time> · 3 min read</p>
+
+    <div class="prose">
+<p>From vectorizing PDF documents to querying them with OpenAI and Gradio, here’s how I built a full-stack document understanding assistant.</p><figure><img alt="" src="img/how-i-built-a-rag-based-chatbot-that-understands-your-pdfs-1.png" loading="lazy" /></figure><h3>🚀 The Idea: Turn Static PDFs Into Conversational Knowledge</h3><p>Reading through technical or construction-related PDFs can be tedious. What if you could just <em>ask questions</em> to those documents instead? That’s what Retrieval-Augmented Generation (RAG) enables: combining semantic search and generative AI to answer questions grounded in document content.</p><p>In this article, I’ll show how I built a production-ready chatbot that can:</p><ul><li>Ingest and process PDF documents</li><li>Extract section numbers, headers, and metadata</li><li>Store semantically searchable chunks in a vector database</li><li>Let users ask natural-language questions via a Gradio interface</li><li>Use OpenAI’s models to generate responses, grounded in the documents</li></ul><h3>🔗 Step 1: Vectorizing PDF Documents with Metadata</h3><p>The core of RAG is chunking and embedding. I used langchain&#39;s RecursiveCharacterTextSplitter with custom enhancements:</p><pre>from langchain.text_splitter import RecursiveCharacterTextSplitter</pre><pre>self.text_splitter = RecursiveCharacterTextSplitter(<br>    chunk_size=chunk_size,<br>    chunk_overlap=chunk_overlap,<br>    separators=[&quot;\n\n&quot;, &quot;\n&quot;, &quot; &quot;, &quot;&quot;]<br>)</pre><p>Then, for each PDF page:</p><ul><li>Extract the section number using regex patterns</li><li>Extract the page header and title</li><li>Add this info into the metadata</li></ul><p>This ensures each chunk knows what section and title it came from, which is crucial for construction and engineering specs.</p><h3>Example Metadata:</h3><pre>{<br>  &quot;page&quot;: 145,<br>  &quot;page_header_section&quot;: &quot;23 33 00&quot;,<br>  &quot;page_header_title&quot;: &quot;TUYAUTERIE HVAC&quot;,<br>  &quot;pipe_info&quot;: {<br>    &quot;sizes&quot;: [&quot;2&quot;, &quot;3&quot;],<br>    &quot;materials&quot;: [&quot;acier noir&quot;],<br>    &quot;joint_types&quot;: [&quot;joints soudés&quot;]<br>  }<br>}</pre><p>We store this in a Chroma vector database:</p><pre>vectordb = Chroma.from_documents(<br>    documents=cleaned_documents,<br>    embedding=OpenAIEmbeddings(),<br>    persist_directory=&quot;data/vectordb/processed/chroma&quot;<br>)</pre><h3>🤖 Step 2: Building the Chatbot with Memory and Context</h3><p>My ChatBot.respond() method performs:</p><ol><li>Load the right Chroma vectorstore</li><li>Do a semantic + keyword hybrid search</li><li>Extract relevant chunks and clean them</li><li>Construct the prompt: previous memory + retrieved text + user question</li><li>Call OpenAI’s chat.completions.create</li></ol><pre>response = client.chat.completions.create(<br>    model=APPCFG.llm_engine,<br>    messages=[<br>        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: system_role},<br>        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}<br>    ],<br>    temperature=temperature,<br>)</pre><p>The clean_references() method formats the PDF content back to Markdown with proper bulleting, chunk headers, and metadata.</p><h3>🌐 Step 3: Deploying the UI with Gradio</h3><p>I used Gradio to expose this in a user-friendly way. Users can:</p><ul><li>Upload a PDF</li><li>Choose between “Preprocessed” or “Live Upload”</li><li>Ask questions and view source snippets</li></ul><pre>with gr.Blocks() as demo:<br>    input_txt = gr.Textbox(lines=5)<br>    chatbot = gr.Chatbot()<br>    upload_btn = gr.UploadButton(...)<br>    text_submit_btn = gr.Button(&quot;Soumettre&quot;)</pre><pre>    upload_btn.upload(fn=UploadFile.process_uploaded_files, ...)<br>    text_submit_btn.click(fn=ChatBot.respond, ...)</pre><p>Bonus: I added a sidebar to show references and a feedback module for quality control.</p><h3>🎨 Extra Features</h3><ul><li>✅ Token-aware chunking to avoid OpenAI limits</li><li>✅ Section-aware chunk enhancement for better semantic relevance</li><li>✅ User feedback logging to CSV</li><li>✅ Dynamic temperature adjustment</li><li>✅ Exact-match toggle for legal queries</li></ul><h3>🚫 Common Pitfalls to Avoid</h3><ul><li><strong>Incorrect section detection</strong>: You need robust regex tuned to your PDF headers.</li><li><strong>Overlapping chunks without metadata</strong>: It harms semantic relevance.</li><li><strong>Mixing uploaded and preprocessed docs</strong>: Keep vectorstores separate.</li><li><strong>Token overload</strong>: Stay within 300K OpenAI token limits.</li></ul><h3>📊 Results &amp; Applications</h3><p>This chatbot can:</p><ul><li>Replace hundreds of manual searches through technical docs</li><li>Serve engineering teams, legal auditors, and inspectors</li><li>Be productized into a SaaS platform for document compliance</li></ul><h3>🙌 Final Thoughts</h3><p>Building a RAG-based chatbot isn’t just about vector stores. True utility comes from thoughtful chunking, metadata engineering, UI design, and relevance filtering.</p><p>Want to try this out? Let me know — I’m planning to turn this into a product soon.</p>
+    </div>
+
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

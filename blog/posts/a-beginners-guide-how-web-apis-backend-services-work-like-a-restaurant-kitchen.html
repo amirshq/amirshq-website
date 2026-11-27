@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  NEW POST TEMPLATE
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
+-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Beginner’s Guide: How Web APIs &amp; Backend Services Work Like a Restaurant Kitchen · Amir Shahcheraghian</title>
+<meta name="description" content="If you’ve ever wondered how apps talk to servers or what exactly happens when you click download, you’re not alone. Words like API, controller, server, and DTO can feel overwhelmin">
+<meta name="author" content="Amir Shahcheraghian">
+<link rel="stylesheet" href="../post.css">
+</head>
+<body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>A Beginner’s Guide: How Web APIs &amp; Backend Services Work Like a Restaurant Kitchen</h1>
+    <p class="meta"><time datetime="2025-09-18">September 18, 2025</time> · 4 min read</p>
+
+    <div class="prose">
+<figure><img alt="" src="img/a-beginners-guide-how-web-apis-backend-services-work-like-a-restaurant-kitchen-1.png" loading="lazy" /></figure><p>If you’ve ever wondered how <strong>apps talk to servers</strong> or what exactly happens when you click <em>download</em>, you’re not alone. Words like <em>API</em>, <em>controller</em>, <em>server</em>, and <em>DTO</em> can feel overwhelming, especially if you’re just starting out in software development.</p><p>But here’s the secret: you already understand this — you just don’t know it yet.</p><p>To explain, let’s use a simple analogy that everyone can relate to: <strong>a restaurant</strong>. Imagine your favorite pizzeria. Ordering a pizza there is actually very similar to how your phone app or website communicates with a backend system to deliver results.</p><p>Below, we’ll break it down step by step, with the help of this flowchart 👇</p><figure><img alt="" src="img/a-beginners-guide-how-web-apis-backend-services-work-like-a-restaurant-kitchen-2.png" loading="lazy" /><figcaption>Web API &amp; Service Backend simulate to the Kitchen</figcaption></figure><h3>🧑‍🤝‍🧑 The Cast of Characters</h3><p>Let’s map the restaurant to the world of web development:</p><ul><li><strong>Customer (Client):</strong> That’s you, the user. You want something — like a pizza in real life, or an Excel report in software.</li><li><strong>Waiter (API):</strong> The waiter is the API. You don’t yell into the kitchen; you tell the waiter. The waiter understands both you and the kitchen.</li><li><strong>Controller (Waiter Manager):</strong> The waiter manager doesn’t cook but organizes everything. They make sure your order is valid, complete, and assigned to the right chef.</li><li><strong>Kitchen (Server):</strong> The entire kitchen represents the backend server. This is where the real work happens.</li><li><strong>Chef (Service):</strong> The chef is like a backend service. They specialize in making exactly what you asked for — whether it’s pizza, pasta, or Excel files.</li><li><strong>Order Ticket (DTO — Data Transfer Object):</strong> The waiter writes your order clearly on paper. In programming, this is a <strong>DTO</strong>, which ensures that instructions are clear and consistent when passed around.</li></ul><h3>📋 Step by Step: From Order to Response</h3><p>Let’s follow the journey of an order (or software request) from start to finish.</p><h3>1. Customer Places an Order → HTTP Request</h3><p>You tell the waiter: <em>“One medium pizza with cheese and tomato sauce.”</em><br> In tech terms, this is like sending a request from your browser or app (an <strong>HTTP request</strong>).</p><h3>2. The Waiter Listens → API Endpoint</h3><p>The waiter hears your request. APIs have <em>endpoints</em> (like specific “ears”) that listen for certain types of orders — maybe one for pizzas, one for pasta, and one for drinks.</p><h3>3. Manager Organizes the Order → Controller</h3><p>The waiter manager checks:</p><ul><li>Is this order valid? (Did you choose a size?)</li><li>Which chef should prepare it?</li></ul><p>Controllers don’t cook; they just make sure the order goes to the right person in the kitchen.</p><h3>4. Kitchen Double-Checks → Validation</h3><p>Before cooking, the kitchen looks at the order ticket:</p><ul><li>Is everything clear?</li><li>Do we have the ingredients?</li></ul><p>Similarly, backend systems validate requests before processing.</p><h3>5. Clear Ticket → DTO (Data Transfer Object)</h3><p>The waiter writes the order on a slip:</p><pre>{<br>  &quot;text&quot;: &quot;1 Pizza&quot;,<br>  &quot;type&quot;: &quot;premium&quot;,<br>  &quot;size&quot;: &quot;medium&quot;,<br>  &quot;material&quot;: &quot;cheese, prosciutto, tomato sauce&quot;<br>}</pre><p>That’s a <strong>DTO</strong> — a structured way of representing information so the kitchen (backend) knows exactly what to do.</p><h3>6. Kitchen Executes → Backend Services</h3><p>Now the kitchen starts cooking. In software, this is where the backend does its work:</p><ul><li><strong>Text Extraction / OCR:</strong> Like chopping vegetables — breaking raw inputs into usable pieces.</li><li><strong>Structure Detection:</strong> Following the recipe — organizing steps and making sense of what’s needed.</li><li><strong>Excel Generation:</strong> Finally plating the dish — putting everything together in a nice, consumable format.</li></ul><h3>7. Plated Meal → Response DTO</h3><p>Once the dish is ready, it’s placed neatly on a plate. In software, the system prepares a <strong>Response DTO</strong> — a structured package of results.</p><h3>8. Waiter Serves → HTTP Response</h3><p>The waiter (API) brings the meal to your table. In software, this is the <strong>HTTP response</strong> delivered to your app.</p><h3>9. Customer Enjoys → Download</h3><p>You eat the pizza. In software, you download the Excel file or see the results on your screen.</p><h3>🧠 Why This Analogy Works for Beginners</h3><ul><li><strong>Separation of roles:</strong> Just like in restaurants, everyone has a role. Customers don’t cook, managers don’t serve, and chefs don’t take orders.</li><li><strong>APIs as translators:</strong> Waiters bridge two worlds — the customer’s language and the kitchen’s instructions.</li><li><strong>DTOs as order slips:</strong> They prevent miscommunication by providing structure.</li><li><strong>Backend as the kitchen:</strong> All the hard work is hidden behind the scenes, so customers only see the final meal.</li></ul><h3>🚀 Takeaway</h3><p>The next time you:</p><ul><li>Submit a form,</li><li>Click “download,” or</li><li>Fetch data from an app,</li></ul><p>remember , you’re not just dealing with cold, abstract code. You’re sitting at a digital restaurant.</p><p>The <strong>API is your waiter</strong>, the <strong>controller is the manager</strong>, the <strong>backend is the kitchen</strong>, and the <strong>services are the chefs</strong>. Together, they ensure your request is heard, prepared, and served beautifully.</p><p>So next time you enjoy a pizza, think about the backend systems that bring your digital meals to life. 🍕💻</p>
+    </div>
+
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

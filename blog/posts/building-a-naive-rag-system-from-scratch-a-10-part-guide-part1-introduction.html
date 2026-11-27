@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  NEW POST TEMPLATE
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
+-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Built a RAG-Based Chatbot: Part 1, Introduction · Amir Shahcheraghian</title>
+<meta name="description" content="Part 1: Introduction to Naive RAG and Retrieval-Augmented Generation">
+<meta name="author" content="Amir Shahcheraghian">
+<link rel="stylesheet" href="../post.css">
+</head>
+<body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>How I Built a RAG-Based Chatbot: Part 1, Introduction</h1>
+    <p class="meta"><time datetime="2025-08-05">August 5, 2025</time> · 1 min read</p>
+
+    <div class="prose">
+<p><strong>Part 1: Introduction to Naive RAG and Retrieval-Augmented Generation</strong></p><figure><img alt="" src="img/building-a-naive-rag-system-from-scratch-a-10-part-guide-part1-introduction-1.png" loading="lazy" /></figure><h3>🤔 What Is a Naive RAG System?</h3><p>RAG (Retrieval-Augmented Generation) is a powerful technique where a large language model (LLM) answers a question using retrieved documents as context. Instead of relying only on pretrained knowledge, RAG grounds its responses in real, user-provided data (like PDF files).</p><h3>The Naive RAG Pipeline (Simple but Effective):</h3><ol><li><strong>Retrieve:</strong> Find relevant chunks from documents using vector search</li><li><strong>Augment:</strong> Insert those chunks into the prompt</li><li><strong>Generate:</strong> Ask the LLM to answer the user’s query</li></ol><p>This “naive” form doesn’t plan, reason, or iterate. But it’s enough to power PDF Q&amp;A bots, internal document search tools, and more.</p><h3>🔄 Overall Architecture</h3><p>We’ll build a complete Naive RAG system in this guide. In parts 2–10, each post explains a single Python module that contributes to the pipeline:</p><figure><img alt="" src="img/building-a-naive-rag-system-from-scratch-a-10-part-guide-part1-introduction-2.png" loading="lazy" /></figure><p>By the end, you’ll have a complete Naive RAG system that can:</p><ul><li>Load and process documents</li><li>Embed them into a vector store</li><li>Allow users to query and chat with those docs</li></ul><p>Let’s dive in!</p><p>[Next: Part 2 — process_pdfs.py: Preprocessing and Storing Vectors]</p>
+    </div>
+
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

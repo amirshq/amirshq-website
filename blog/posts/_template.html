@@ -2,9 +2,10 @@
 <html lang="en">
 <!--
   NEW POST TEMPLATE
-  1. Copy this file to blog/posts/<slug>.html (same slug you put in blog/posts.js).
-  2. Change everything marked EDIT.
-  3. Add an entry to the top of POSTS in blog/posts.js with slug (and no url).
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
 -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
@@ -17,52 +18,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Post title · Amir Sh.</title><!-- EDIT -->
-<meta name="description" content="One-sentence summary of the post."><!-- EDIT -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<title>{{TITLE}} · Amir Shahcheraghian</title>
+<meta name="description" content="{{DESC}}">
+<meta name="author" content="Amir Shahcheraghian">
 <link rel="stylesheet" href="../post.css">
 </head>
 <body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>{{TITLE}}</h1>
+    <p class="meta"><time datetime="{{DATE_ISO}}">{{DATE}}</time> · {{MINS}} min read</p>
 
-<header class="bar">
-  <div class="bar-inner">
-    <a href="../" class="brand">Amir <span>Sh.</span> · Blog</a>
-    <a href="../" class="back">← All posts</a>
-  </div>
-</header>
+    <div class="prose">
+{{BODY}}
+    </div>
 
-<header class="post-hero">
-  <img src="../../photography/banner/AI.jpg" alt=""><!-- EDIT: cover image -->
-  <div class="post-head">
-    <span class="label">Category</span><!-- EDIT -->
-    <h1>Post title</h1><!-- EDIT -->
-    <p class="post-meta">Month D, YYYY · N min read</p><!-- EDIT -->
-  </div>
-</header>
-
-<article>
-  <p>Opening paragraph.</p>
-
-  <h2>A section heading</h2>
-  <p>Body text. Use <strong>bold</strong>, <a href="#">links</a> and <code>inline code</code>.</p>
-
-  <pre><code># a code block
-print("hello")</code></pre>
-
-  <blockquote>A quote or key takeaway.</blockquote>
-
-  <figure>
-    <img src="../../photography/photos/Filband%20Milkyway.jpg" alt="Describe the photo">
-    <figcaption>Caption for the photo.</figcaption>
-  </figure>
-</article>
-
-<footer class="post-foot">
-  <a href="../">← Back to all posts</a>
-  <a href="../../contact/">Get in touch</a>
-</footer>
-
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
 </body>
 </html>

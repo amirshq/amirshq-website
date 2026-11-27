@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  NEW POST TEMPLATE
+  1. Copy this file to blog/posts/<slug>.html.
+  2. Replace every {{...}} placeholder and write the post inside <div class="prose">.
+     Put any images in blog/posts/img/ and reference them as img/<file>.
+  3. Add an entry to the top of POSTS in blog/posts.js with the same slug.
+-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M40T258NB2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-M40T258NB2");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why You Don’t Need DTOs If You’re Using SDKs for API Calls · Amir Shahcheraghian</title>
+<meta name="description" content="When working with APIs, a common architectural question arises: 👉 “Do we need DTOs (Data Transfer Objects) if we’re already using an SDK?”">
+<meta name="author" content="Amir Shahcheraghian">
+<link rel="stylesheet" href="../post.css">
+</head>
+<body>
+<main class="shell">
+  <article class="frame">
+    <a class="back" href="../">← Blog</a>
+    <h1>Why You Don’t Need DTOs If You’re Using SDKs for API Calls</h1>
+    <p class="meta"><time datetime="2025-09-25">September 25, 2025</time> · 4 min read</p>
+
+    <div class="prose">
+<figure><img alt="" src="img/why-you-dont-need-dtos-if-you-re-using-sdks-for-api-calls-1.png" loading="lazy" /></figure><p>When working with APIs, a common architectural question arises:<br> 👉 <em>“Do we need DTOs (Data Transfer Objects) if we’re already using an SDK?”</em></p><p>At first glance, the answer might not be obvious. DTOs are often recommended for enforcing structure, validation, and clarity in your codebase. But when an SDK is available, much of that work is already done for you. Let’s break this down.</p><h3>What Are DTOs, Really?</h3><p>DTOs are simple objects that carry data between layers in an application. They are not supposed to contain business logic. Their key purposes are:</p><ul><li><strong>Encapsulation</strong>: Group related data into a well-defined structure.</li><li><strong>Validation</strong>: Ensure that input and output data follow strict formats.</li><li><strong>Type Safety</strong>: Avoid ambiguity by declaring what fields exist and what types they must hold.</li><li><strong>Serialization/Deserialization</strong>: Help convert raw JSON, XML, or other formats into objects your application can use.</li></ul><p>In short, DTOs sit between your business logic and your data source (like an API), ensuring a contract of consistency.</p><figure><img alt="" src="img/why-you-dont-need-dtos-if-you-re-using-sdks-for-api-calls-2.png" loading="lazy" /></figure><h3>What SDKs Do (and Why They Make DTOs Redundant)</h3><p>An <strong>SDK (Software Development Kit)</strong> is more than just a set of helper functions. In most modern APIs, SDKs already bundle the exact functionality DTOs are designed to provide.</p><h3>1. Data Structure Handling</h3><ul><li><strong>DTO’s job:</strong> Define request/response objects manually.</li><li><strong>SDK’s job:</strong> Provides pre-built classes (e.g., ChatCompletion, Message) that represent requests and responses directly.</li></ul><h3>2. Serialization &amp; Deserialization</h3><ul><li><strong>DTO’s job:</strong> Convert Python objects ↔ JSON before and after API calls.</li><li><strong>SDK’s job:</strong> Handles this automatically — you work only with Python objects.</li></ul><h3>3. Validation</h3><ul><li><strong>DTO’s job:</strong> Check if data is in the correct format before sending.</li><li><strong>SDK’s job:</strong> Performs parameter validation internally, raising errors if the API is misused.</li></ul><h3>4. Type Safety</h3><ul><li><strong>DTO’s job:</strong> Define required and optional fields in code.</li><li><strong>SDK’s job:</strong> Provides typed objects with built-in documentation and even editor auto-completion.</li></ul><p><strong>Bottom line:</strong></p><blockquote><strong><em>SDK = Pre-built DTOs + API handling</em></strong></blockquote><p>The OpenAI SDK, for example, is essentially a collection of DTOs that someone else has already written for you. That’s why you don’t need to reinvent them.</p><h3>Example: OpenAI SDK vs Manual DTO</h3><p>Without SDK (need your own DTOs):</p><pre>class ChatRequestDTO:<br>    def __init__(self, model, messages):<br>        self.model = model<br>        self.messages = messages<br>    def to_json(self):<br>        return {&quot;model&quot;: self.model, &quot;messages&quot;: self.messages}</pre><p>With SDK (no DTO needed):</p><pre>from openai import OpenAI<br>client = OpenAI()<br>response = client.chat.completions.create(<br>    model=&quot;gpt-4o&quot;,<br>    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello!&quot;}]<br>)</pre><p>Here, the SDK already knows what a ChatCompletion request should look like. You don’t need to define your own DTOs.</p><h3>When DTOs Still Make Sense</h3><p>Even with SDKs, DTOs are not obsolete. They become valuable when you:</p><ul><li>Need <strong>custom internal data flows</strong> (e.g., consistent document metadata structure).</li><li>Want <strong>API-agnostic models</strong> that keep your business logic decoupled from a specific SDK.</li><li>Handle <strong>inconsistent or messy data</strong> (like raw PDFs or unstructured metadata).</li><li>Work in a <strong>large team</strong>, where explicit contracts between services reduce integration errors.</li></ul><p>So while SDKs cover external API calls, DTOs still shine in <em>your own application layer</em>.</p><h3>Why Developers Skip DTOs in Research/Prototype Projects</h3><p>If DTOs are so useful, why don’t many projects use them? Common reasons include:</p><ul><li><strong>Rapid prototyping mindset</strong>: Focus on getting results quickly.</li><li><strong>SDK convenience</strong>: “It already works, so why add another layer?”</li><li><strong>Single developer projects</strong>: Less need for strict contracts.</li><li><strong>Legacy evolution</strong>: The project starts simple and grows complex without refactoring.</li></ul><h3>Final Thoughts</h3><p>SDKs do the heavy lifting that DTOs traditionally provide — structured data models, serialization, validation, and type safety. This is why, in API-driven projects that rely on mature SDKs like OpenAI’s or Chroma’s, you rarely see DTOs being manually implemented.</p><p>But the story doesn’t end there: if your application grows, and you start dealing with inconsistent metadata, multiple data sources, or complex internal flows, <strong>DTOs can still bring clarity and robustness</strong>.</p><p>Think of it this way:</p><ul><li><strong>SDKs are external DTOs someone else wrote for you.</strong></li><li><strong>DTOs in your codebase are internal contracts you may still need.</strong></li></ul><p>Knowing when to rely on SDKs and when to introduce DTOs is part of the craftsmanship of software design.</p><p>✅ Suggested titles for Medium:</p><ul><li><em>“SDKs Are Just DTOs in Disguise: Why You Don’t Need to Write Your Own”</em></li><li><em>“Why We Don’t Need DTOs When Using SDKs for API Calls”</em></li><li><em>“DTOs vs SDKs: Understanding the Real Overlap in API Projects”</em></li></ul>
+    </div>
+
+    <footer>
+      <a href="../">← All essays</a>
+      <span>Amir Shahcheraghian · <a href="../../contact/">Contact</a></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>
